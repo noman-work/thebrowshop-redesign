@@ -221,6 +221,7 @@
   /* ---------- product card (same markup as the static cards) ---------- */
   var BI = {};
   [['options', '<path d="M4 12h15M13 6l6 6-6 6"/>'],
+   ['lock', '<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'],
    ['bag', '<path d="M5.5 8.5h13l-1 11h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/>'],
    ['bell', '<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5zM10 20.5h4"/>']].forEach(function (a) {
     BI[a[0]] = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + a[1] + '</svg>';
@@ -240,7 +241,7 @@
     else if (p.bt === 'Add to cart') btn = '<button class="btn" type="button" data-add data-id="' + esc(p.s) + '" data-name="' + esc(p.n) + '" data-price="' + p.lo + '" data-img="' + esc(imgs[0]) + '">' + BI.bag + '<span>Add to cart</span><span class="sr-only"> ' + esc(p.n) + '</span></button>';
     else btn = '<button class="btn btn-quiet" type="button" data-notify>' + BI.bell + '<span>Get notified</span><span class="sr-only"> about ' + esc(p.n) + '</span></button>';
     return '<article class="card"><a class="card-media" href="product.html" tabindex="-1" aria-hidden="true">' + badges + media + '</a>' +
-      '<div class="card-body"><h3 class="card-title"><a href="product.html">' + esc(p.n) + '</a></h3><p class="price">' + price + '</p>' + btn + '</div></article>';
+      '<div class="card-body"><h3 class="card-title"><a href="product.html">' + esc(p.n) + '</a></h3><p class="price">' + price + '</p><a class="ws" href="my-account.html">' + BI.lock + '<span>Log in to view wholesale price</span></a>' + btn + '</div></article>';
   }
 
   /* ---------- listings: shop, category, brand, search ---------- */
