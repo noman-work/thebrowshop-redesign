@@ -914,3 +914,38 @@ th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
   .hero-controls .dots button[aria-current="true"]::before { width: 1.5rem; background: var(--rose); }
   .hero-controls [data-hero="toggle"] { width: 2.75rem; height: 2.75rem; color: var(--ink-soft); }
 }
+
+/* home: search content + questions */
+.hero-copy .hero-sub { margin: -.5rem 0 1.1rem; color: var(--ink-soft); font-size: var(--t-2); }
+.seo { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; border-top: 1px solid var(--line); padding-top: var(--section); }
+.seo h2 { font-size: var(--t-5); margin: 0 0 1rem; }
+.seo-text h3 { font-size: var(--t-3); margin: 1.5rem 0 .4rem; }
+.seo-text p { margin: 0; max-width: 62ch; color: var(--ink-soft); }
+.seo a { color: var(--rose); text-underline-offset: .2em; }
+.seo-faq { display: grid; gap: .75rem; }
+.seo-faq details { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-card); padding: 0 1.25rem; box-shadow: var(--shadow-1); }
+.seo-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; cursor: pointer; list-style: none; }
+.seo-faq summary::-webkit-details-marker { display: none; }
+.seo-faq summary h3 { font-family: var(--sans); font-size: var(--t-2); font-weight: 500; margin: 0; }
+.seo-faq summary::after { content: "+"; flex: none; font-size: 1.5rem; line-height: 1; color: var(--rose); }
+.seo-faq details[open] summary::after { content: "\2212"; }
+.seo-faq p { margin: 0; padding-bottom: 1.25rem; color: var(--ink-soft); }
+@media (max-width: 900px) { .seo { grid-template-columns: 1fr; } }
+
+/* phones: everything important on the first screen */
+@media (max-width: 700px) {
+  .hero { margin: .25rem 0 .5rem; }
+  .hero-stage { height: clamp(13rem, 36svh, 19rem); }
+  .hero-card { padding-top: 1rem; }
+  .hero-copy h1, .hero-copy .hero-title { font-size: clamp(1.45rem, 6.2vw, 1.75rem); line-height: 1.15; margin-bottom: .75rem; text-wrap: balance; }
+  .hero-copy .hero-sub { display: none; }
+  .hero-copy .cta { min-height: 3.25rem; font-size: 1.0625rem; gap: 1rem; padding-left: 1.25rem; }
+  .hero-copy .cta::after { width: 2.6rem; height: 2.6rem; }
+  .hero-controls { margin-top: .5rem; }
+  .first-products { padding-top: .75rem; }
+  .first-products .sec-head { margin-bottom: .75rem; }
+  .first-products .sec-head h2 { font-size: 1.45rem; }
+  .first-products .tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; border-radius: 999px; scrollbar-width: none; }
+  .first-products .tabs [role="tab"] { flex: none; white-space: nowrap; }
+}
+@media (max-width: 700px) { .hero { margin-top: 1rem; } }
