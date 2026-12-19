@@ -138,6 +138,22 @@
     document.addEventListener('click', function (e) { if (!e.target.closest('.search')) { box.hidden = true; input.setAttribute('aria-expanded', 'false'); } });
   }
   initSearch($('#q-head'), $('#suggest-head'));
+
+  /* ---------- phone header: search icon opens the field inside the bar ---------- */
+  (function () {
+    var btn = $('.search-open'), hdr = $('.hdr'), form = $('#head-search'), input = $('#q-head');
+    if (!btn || !form) return;
+    function setSearch(open, refocus) {
+      hdr.classList.toggle('search-on', open); btn.setAttribute('aria-expanded', String(open));
+      if (open) input.focus();
+      else { $('#suggest-head').hidden = true; input.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus(); }
+    }
+    btn.addEventListener('click', function () { setSearch(true); });
+    $('.search-close', form).addEventListener('click', function () { setSearch(false, true); });
+    form.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); setSearch(false, true); } });
+    document.addEventListener('click', function (e) { if (hdr.classList.contains('search-on') && !e.target.closest('.hdr')) setSearch(false); });
+    window.matchMedia('(max-width: 900px)').addEventListener('change', function () { setSearch(false); });
+  })();
   // prefill the header field on the search results page
   var qp = new URLSearchParams(location.search).get('q');
   if (qp && $('#q-head')) $('#q-head').value = qp;
@@ -160,7 +176,7 @@
       });
       dots.forEach(function (d, k) { if (k === idx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
     }
-    function play() { clearInterval(timer); if (!paused) timer = setInterval(function () { show(idx + 1); }, 6500); }
+    function play() { clearInterval(timer); if (!paused) timer = setInterval(function () { show(idx + 1); }, 5000); }
     function setPaused(p) {
       paused = p; if (toggleBtn) { toggleBtn.setAttribute('aria-pressed', String(p)); toggleBtn.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow'); }
       play();
@@ -170,10 +186,20 @@
     dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); play(); }); });
     if (toggleBtn) toggleBtn.addEventListener('click', function () { setPaused(!paused); });
     var hero = $('.hero');
-    hero.addEventListener('mouseenter', function () { clearInterval(timer); });
-    hero.addEventListener('mouseleave', play);
-    hero.addEventListener('focusin', function () { clearInterval(timer); });
+    // keep sliding while the pointer is over the photo; hold only while reading the card or tabbing through by keyboard
+    var card = $('.hero-card');
+    card.addEventListener('mouseenter', function () { clearInterval(timer); });
+    card.addEventListener('mouseleave', play);
+    hero.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) clearInterval(timer); });
     hero.addEventListener('focusout', play);
+    // phones have no arrows: swipe the photo or the text to change slide
+    var sx = null, sy = null;
+    hero.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    hero.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { show(idx + (dx < 0 ? 1 : -1)); play(); }
+    }, { passive: true });
     if (reduce && toggleBtn) toggleBtn.setAttribute('aria-pressed', 'true');
     play();
   }

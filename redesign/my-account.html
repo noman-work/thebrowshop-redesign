@@ -18,16 +18,18 @@
     <div class="hdr-top">
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-bar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
       <a class="logo" href="index.html" aria-label="The Brow Shop NZ, home"><img src="../images/cropped-favicon-300x300-1.png" alt="The Brow Shop NZ" width="64" height="64"></a>
-      <form class="search" role="search" action="search-results.html" method="get">
+      <form class="search" id="head-search" role="search" action="search-results.html" method="get">
         <div class="search-field">
           <label for="q-head">Search</label>
           <input id="q-head" name="q" type="search" placeholder="Search products…" autocomplete="off" aria-controls="suggest-head" aria-expanded="false">
           <button type="submit" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
         </div>
+        <button class="search-close" type="button" aria-label="Close search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         <div class="suggest" id="suggest-head" hidden></div>
       </form>
       <div class="hdr-actions">
         <a class="pro-link" href="professional.html">Professional account</a>
+        <button class="hdr-link search-open" type="button" aria-label="Search" aria-expanded="false" aria-controls="head-search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
         <a class="hdr-link" aria-label="Account" href="my-account.html" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.75"/><path d="M4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></svg><span class="lbl">Account</span></a>
         <a class="hdr-link cart-link" href="cart.html" aria-label="Cart"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 8.5h13l-1 11h-11z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="cart-price">$0.00</span><span class="cart-count" data-cart-count>0</span></a>
       </div>
